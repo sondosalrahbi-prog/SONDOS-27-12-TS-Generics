@@ -13,10 +13,28 @@
 
 // Write the function isUser(value: unknown): value is User
 // Then write parseUsers(text: string): User[]
-
 interface User {
   name: string;
   age: number;
+}
+
+function isUser(value: unknown): value is User {
+  return typeof value === "object"
+    && value !== null
+    && "name" in value
+    && typeof value.name === "string"
+    && "age" in value
+    && typeof value.age === "number";
+}
+
+function parseUsers(text: string): User[] {
+  const data: unknown = JSON.parse(text);
+
+  if (!Array.isArray(data)) {
+    return [];
+  }
+
+  return data.filter(isUser);
 }
 
 const text = '[{"name":"Ana","age":25},{"name":"Max"},{"name":"Ira","age":"30"},{"name":"Oleh","age":41},null]';
@@ -24,4 +42,7 @@ const text = '[{"name":"Ana","age":25},{"name":"Max"},{"name":"Ira","age":"30"},
 const users = parseUsers(text);
 
 console.log(users.length);
-users.forEach((user) => console.log(user.name + " " + (user.age + 1)));
+
+users.forEach((user) =>
+  console.log(user.name + " " + (user.age + 1))
+);

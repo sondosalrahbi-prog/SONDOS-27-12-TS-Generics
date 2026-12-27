@@ -31,7 +31,7 @@ async function getJson<T>(path: string): Promise<T> {
   return response.json();
 }
 
-async function loadDashboard(id:number) {
+async function loadDashboard(id: number): Promise<Dashboard>{
   const response =  await Promise.all([
     getJson<User>(userUrl(id)),
     getJson<Todo[]>(todosUrl(id)),

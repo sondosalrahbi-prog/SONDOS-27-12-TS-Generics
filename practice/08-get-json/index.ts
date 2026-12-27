@@ -8,19 +8,20 @@
 // Expected result:
 // Leanne Graham
 // 10
-
 const API = "https://jsonplaceholder.typicode.com";
 
-await function getJson(id: number): Promise<Post>{
-    const res = await fetch(`${API}/path/`);
+async function getJson<T>(path: string): Promise<T> {
+  const res = await fetch(`${API}${path}`);
 
-    
+  if (!res.ok) {
+    throw new Error("HTTP " + res.status);
+  }
+
+  return res.json();
 }
 
 interface User { id: number; name: string; }
 interface Post { id: number; title: string; }
-
-// Write the generic function getJson<T>(path: string): Promise<T>
 
 const user = await getJson<User>("/users/1");
 const posts = await getJson<Post[]>("/users/1/posts");

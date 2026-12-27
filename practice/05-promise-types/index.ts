@@ -13,15 +13,14 @@
 // Add the result type to every function. Then fix the lines at the bottom.
 
 function wait(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+return new Promise<void>((resolve) => setTimeout(resolve, ms));}
 
-async function loadName() {
+async function loadName(): Promise<string>{
   await wait(100);
   return "Ana";
 }
 
-async function loadAge() {
+async function loadAge():Promise<number> {
   await wait(100);
   return 25;
 }

@@ -12,6 +12,13 @@
 // x,y
 
 // Write two generic functions here.
+function lastTwo<T>(items: T[]): T[] {
+  return items.slice(-2);
+}
+
+function unique<T>(items: T[]): T[] {
+  return [...new Set(items)];
+}
 
 console.log(lastTwo([1, 2, 3, 4]).join(","));
 console.log(lastTwo(["a", "b", "c"]).join(","));
