@@ -11,6 +11,12 @@
 
 const API = "https://jsonplaceholder.typicode.com";
 
+await function getJson(id: number): Promise<Post>{
+    const res = await fetch(`${API}/path/`);
+
+    
+}
+
 interface User { id: number; name: string; }
 interface Post { id: number; title: string; }
 

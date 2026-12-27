@@ -12,7 +12,7 @@
 
 // Add the result type to every function. Then fix the lines at the bottom.
 
-function wait(ms: number) {
+function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
@@ -26,8 +26,8 @@ async function loadAge() {
   return 25;
 }
 
-const userName: string = loadName();
-const age: number = loadAge();
+const userName: string = await loadName();
+const age: number = await loadAge();
 
 console.log(userName.toUpperCase());
 console.log(age + 1);

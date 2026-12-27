@@ -14,6 +14,11 @@ interface User {
   id: number;
   name: string;
 }
+interface ApiResponse<T> {
+  data: T;
+  status: number;
+  message?: string;
+}
 
 // Write the generic interface ApiResponse<T> here.
 

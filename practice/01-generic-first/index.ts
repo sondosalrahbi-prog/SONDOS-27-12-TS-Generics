@@ -13,6 +13,13 @@
 
 // Write the generic functions first and last here.
 
+function first<T>(arr: T[]): T | undefined {
+    return arr[0];
+}
+function last<T>(arr: T[]): T | undefined {
+    return arr[arr.length - 1];
+}
+
 const num: number | undefined = first([10, 20, 30]);
 const word: string | undefined = last(["a", "b", "c"]);
 
